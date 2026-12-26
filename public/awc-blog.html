@@ -923,20 +923,11 @@
         });
 
         // --- Admin Panel Logic ---
-        const ADMIN_PASSWORD = 'awcblog2025'; // Change this to your secret password
+        // This panel only edits a copy in the browser and downloads posts.json. It cannot change the live site,
+        // so it has no password: one written in a public page protects nothing.
         let adminPostsData = [];
-        let adminAuthenticated = false;
 
         function showAdminPanel() {
-            if (!adminAuthenticated) {
-                const pwd = prompt('Enter admin password:');
-                if (pwd !== ADMIN_PASSWORD) {
-                    alert('Incorrect password.');
-                    window.location.hash = '';
-                    return;
-                }
-                adminAuthenticated = true;
-            }
             document.getElementById('adminPanel').style.display = 'block';
             loadAdminPosts();
         }
